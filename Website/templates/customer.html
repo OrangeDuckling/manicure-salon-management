@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Customer{% endblock %}
+{% block content %}
+  <section class="hero">
+    <div><h1>Find your perfect nail service.</h1>
+      <p>Browse prices and reserve a nail technician in a few clicks.</p></div>
+    <div class="hero-symbol">✦</div>
+  </section>
+  <h2>Our services</h2>
+  <div class="service-grid">
+    {% for s in services %}
+      <article class="service-card">
+        <span class="service-icon">✧</span><h3>{{ s.serviceName }}</h3>
+        <p>{{ s.duration }} minutes</p><strong>${{ '%.2f'|format(s.price) }}</strong>
+      </article>
+    {% endfor %}
+  </div>
+  <section class="panel booking">
+    <div><h2>Book an appointment</h2>
+</div>
+    <form method="post" class="form-grid">
+      <label>Client<select name="client_id" required><option value="">Select a client</option>
+        {% for c in clients %}<option value="{{ c.clientID }}">{{ c.fullName }}</option>{% endfor %}</select></label>
+      <label>Service<select name="service_id" required><option value="">Select a service</option>
+        {% for s in services %}<option value="{{ s.serviceID }}">{{ s.serviceName }} · ${{ '%.2f'|format(s.price) }}</option>{% endfor %}</select></label>
+      <label>Technician<select name="technician_id" required><option value="">Select a technician</option>
+        {% for t in technicians %}<option value="{{ t.employeeID }}">{{ t.fullName }}</option>{% endfor %}</select></label>
+      <label>Available shift date<select name="date" required><option value="">Select a date</option>
+        {% for d in dates %}<option value="{{ d.day }}">{{ d.day }}</option>{% endfor %}</select></label>
+      <label>Time<input type="time" name="time" value="11:00" required></label>
+      <label>Parking<select name="parking_id"><option value="">No parking</option>
+        {% for p in parking %}<option value="{{ p.parkingID }}">Space {{ p.spaceNumber }}</option>{% endfor %}</select></label>
+      <div class="form-actions"><button type="submit">Confirm appointment</button>
+</div>
+    </form>
+    {% if not dates %}<p class="muted">No booking dates are available right now.</p>{% endif %}
+  </section>
+{% endblock %}

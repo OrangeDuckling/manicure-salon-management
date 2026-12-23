@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Database connection{% endblock %}
+{% block content %}<section class="panel"><h1>Could not connect to MySQL</h1>
+<p>Ensure MySQL is running, <code>manicuresalondb</code> has been imported, and your <code>.env</code> credentials are correct.</p>
+<pre class="error-text">{{ message }}</pre></section>{% endblock %}

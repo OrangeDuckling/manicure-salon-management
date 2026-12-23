@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Admin Appointments{% endblock %}
+{% block content %}
+  <section class="page-head">
+    <h1>Appointment management</h1><p>All booked clients, services, technicians, and statuses in one place.</p></section>
+  <section class="panel"><div class="panel-heading"><h2>Appointments</h2><span class="pill">{{ appointments|length }} records</span></div>
+    <div class="table-scroll"><table><thead><tr><th>ID</th><th>Date & time</th><th>Client</th><th>Technician</th><th>Services</th><th>Total</th><th>Status · edit</th></tr></thead>
+    <tbody>{% for a in appointments %}<tr>
+      <td><strong>#{{ a.appointmentID }}</strong></td><td>{{ a.bookingDate }}<small>{{ a.bookingTime }}</small></td>
+      <td>{{ a.clientName }}</td><td>{{ a.technicianName }}</td><td>{{ a.services }}</td>
+      <td>${{ '%.2f'|format(a.totalPrice) }}</td><td>
+        <form method="post" class="inline-form"><input type="hidden" name="appointment_id" value="{{ a.appointmentID }}">
+          <select name="status" aria-label="Appointment status">
+            {% for status in ['Scheduled','Completed','Cancelled','No-Show'] %}
+              <option value="{{ status }}" {% if a.status == status %}selected{% endif %}>{{ status }}</option>
+            {% endfor %}
+          </select><button type="submit" class="small-button">Save</button>
+        </form></td></tr>{% else %}<tr><td colspan="7">No appointments found.</td></tr>{% endfor %}</tbody></table></div>
+  </section>
+{% endblock %}

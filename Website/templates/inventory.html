@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Admin Inventory{% endblock %}
+{% block content %}
+  <section class="page-head">
+    <h1>Inventory & purchase orders</h1><p>Monitor stock and manage incoming deliveries.</p></section>
+  <section class="panel"><div class="panel-heading"><h2>Products in stock</h2><span class="pill">{{ products|length }} products</span></div>
+    <div class="table-scroll"><table><thead><tr><th>ID</th><th>Product</th><th>In stock</th><th>Unit price</th></tr></thead><tbody>
+    {% for p in products %}<tr><td>#{{ p.productID }}</td><td><strong>{{ p.productName }}</strong></td>
+      <td>{{ p.quantityInStock }}</td><td>${{ '%.2f'|format(p.unitPrice) }}</td></tr>{% endfor %}
+    </tbody></table></div>
+  </section>
+  <section class="panel"><div class="panel-heading"><h2>Purchase orders</h2><span class="pill">{{ orders|length }} orders</span></div>
+    <div class="table-scroll"><table><thead><tr><th>Order</th><th>Supplier</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead><tbody>
+    {% for o in orders %}<tr><td><strong>#{{ o.purchaseOrderID }}</strong></td><td>{{ o.supplier }}</td>
+      <td>${{ '%.2f'|format(o.totalCost) }}</td><td><span class="status">{{ o.status }}</span></td>
+      <td>{% if o.status == 'Shipped' %}<form method="post"><input type="hidden" name="order_id" value="{{ o.purchaseOrderID }}">
+        <button class="small-button" type="submit">Mark delivered</button></form>
+      {% else %}<span class="muted">—</span>{% endif %}</td></tr>{% endfor %}
+    </tbody></table></div>
+  </section>
+{% endblock %}
