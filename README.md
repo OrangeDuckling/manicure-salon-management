@@ -2,10 +2,6 @@
 
 A MySQL database and local Flask demo for booking salon appointments and tracking inventory. The database enforces booking rules and updates stock when a purchase order arrives.
 
-## My contribution
-
-I’m Antoni El Chartouni. I implemented the SQL component for this three-person LAU Database Systems project with Charbel Mansour and Anthony Mansour. The Flask interface is shared team work. My database work includes 20 tables, 20 triggers, an appointment summary view and reporting queries.
-
 ## Explore the SQL
 
 - [Schema and triggers](Database/ManicureSalonDB_portable.sql) — look for `trg_appointment_no_double_booking_insert` and `trg_order_receive_stock` to see how the database checks appointments and updates inventory.
